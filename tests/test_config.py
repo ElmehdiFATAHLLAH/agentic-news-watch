@@ -58,10 +58,10 @@ def test_settings_reject_too_many_reformulations(
 def test_settings_mask_secrets(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("OPENAI_API_KEY", "secret-test-key")
+    monkeypatch.setenv("GOOGLE_API_KEY", "secret-test-key")
 
     settings = Settings(_env_file=None)
 
-    assert settings.openai_api_key is not None
-    assert str(settings.openai_api_key) == "**********"
-    assert settings.openai_api_key.get_secret_value() == "secret-test-key"
+    assert settings.google_api_key is not None
+    assert str(settings.google_api_key) == "**********"
+    assert settings.google_api_key.get_secret_value() == "secret-test-key"
