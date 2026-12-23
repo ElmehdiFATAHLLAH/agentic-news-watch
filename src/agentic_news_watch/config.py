@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     llm_model_a: str | None = None
     llm_model_b: str | None = None
 
-    openai_api_key: SecretStr | None = None
+    google_api_key: SecretStr | None = None
     tavily_api_key: SecretStr | None = None
     langsmith_api_key: SecretStr | None = None
     api_access_key: SecretStr | None = None

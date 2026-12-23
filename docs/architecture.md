@@ -308,7 +308,7 @@ Les dépendances envisagées sont :
 - `langchain` : composants LLM, prompts et outils ;
 - `langgraph` : orchestration du workflow ;
 - `langsmith` : traçage et évaluation ;
-- `langchain-openai` : intégration des modèles OpenAI, si utilisés ;
+- `langchain-google-genai` : intégration des modèles Gemini ;
 - `tavily-python` : recherche d’actualités avec Tavily ;
 - `fastapi` : création de l’API REST ;
 - `uvicorn` : serveur ASGI ;
