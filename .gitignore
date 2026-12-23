@@ -1,0 +1,39 @@
+# Environnement virtuel
+.venv/
+venv/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Tests et couverture
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Analyse statique
+.mypy_cache/
+.ruff_cache/
+
+# Distribution Python
+build/
+dist/
+*.egg-info/
+
+# Éditeurs
+.vscode/
+.idea/
+
+# Système d'exploitation
+.DS_Store
+Thumbs.db
+
+# Résultats générés
+data/results/
