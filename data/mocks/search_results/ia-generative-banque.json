@@ -1,0 +1,23 @@
+{
+  "sujet": "IA générative en banque",
+  "articles": [
+    {
+      "titre": "Une banque déploie un assistant IA interne",
+      "url": "https://example.com/banque-assistant-ia",
+      "resume": "Une banque utilise un assistant génératif pour accompagner ses employés.",
+      "pertinent": false
+    },
+    {
+      "titre": "Les banques expérimentent les modèles de langage",
+      "url": "https://example.com/banques-modeles-langage",
+      "resume": "Plusieurs établissements testent des modèles de langage pour améliorer leurs services.",
+      "pertinent": false
+    },
+    {
+      "titre": "Encadrement de l’intelligence artificielle dans la finance",
+      "url": "https://example.com/regulation-ia-finance",
+      "resume": "Les institutions financières renforcent la gouvernance de leurs systèmes d’intelligence artificielle.",
+      "pertinent": false
+    }
+  ]
+}
