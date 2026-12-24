@@ -70,3 +70,42 @@ def test_search_wraps_provider_timeout() -> None:
             api_key="fake-test-key",
             client=FailingSearchClient(),
         )
+
+
+class StaticSearchClient:
+    """Renvoie la liste de résultats fournie."""
+
+    def __init__(self, results: list[object]) -> None:
+        self.results = results
+
+    def search(self, query: str, **kwargs: object) -> dict[str, object]:
+        return {"results": self.results}
+
+
+def test_search_returns_all_valid_articles() -> None:
+    client = StaticSearchClient(
+        [
+            {"title": "Article 1", "url": "https://example.com/1", "content": "A"},
+            {"title": "Résultat sans URL"},
+            {"title": "Article 2", "url": "https://example.com/2", "content": "B"},
+        ]
+    )
+
+    articles = rechercher_actualites(
+        sujet="cybersécurité", api_key="fake-test-key", client=client
+    )
+
+    assert [article.url for article in articles] == [
+        "https://example.com/1",
+        "https://example.com/2",
+    ]
+
+
+def test_search_returns_empty_list_without_results() -> None:
+    articles = rechercher_actualites(
+        sujet="cybersécurité",
+        api_key="fake-test-key",
+        client=StaticSearchClient([]),
+    )
+
+    assert articles == []

@@ -73,6 +73,6 @@ def rechercher_actualites(
             )
         )
 
-        return articles
+    return articles
 
 

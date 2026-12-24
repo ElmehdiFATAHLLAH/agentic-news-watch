@@ -106,6 +106,7 @@ agentic-news-watch/
 │       │   ├── __init__.py
 │       │   ├── article.py
 │       │   ├── graph_state.py
+│       │   ├── resume.py
 │       │   └── api.py
 │       │
 │       ├── tools/
@@ -125,7 +126,9 @@ agentic-news-watch/
 │       ├── services/
 │       │   ├── __init__.py
 │       │   ├── deduplication.py
+│       │   ├── llm.py
 │       │   ├── relevance.py
+│       │   ├── reformulation.py
 │       │   ├── summarization.py
 │       │   └── report_writer.py
 │       │
@@ -203,6 +206,7 @@ Ce package contient les modèles de données.
 
 - `article.py` : modèle Pydantic `Article`.
 - `graph_state.py` : structure de l’état partagé entre les nœuds LangGraph.
+- `resume.py` : résumé d’un article lié à son URL.
 - `api.py` : modèles des requêtes et réponses FastAPI.
 
 Le modèle `Article` contiendra au minimum :
@@ -250,11 +254,15 @@ Il contient :
 Ce package contient la logique métier réutilisable.
 
 - `deduplication.py` : normalisation des titres et suppression des doublons.
+- `llm.py` : création du modèle Gemini et contrôle de ses réponses.
 - `relevance.py` : classification structurée de la pertinence.
+- `reformulation.py` : proposition d’une nouvelle requête.
 - `summarization.py` : génération des résumés avec V1 ou V2.
 - `report_writer.py` : rédaction de la note finale.
 
 La déduplication doit rester déterministe et ne doit pas dépendre d’un LLM.
+
+Le modèle cite les sources par numéro. Les URL sont ajoutées par le code.
 
 ### 4.6 `agents/`
 

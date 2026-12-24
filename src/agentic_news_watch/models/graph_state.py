@@ -1,6 +1,7 @@
 from typing import TypedDict
 
 from agentic_news_watch.models.article import Article
+from agentic_news_watch.models.resume import ResumeArticle
 
 
 class GraphState(TypedDict, total=False):
@@ -12,7 +13,7 @@ class GraphState(TypedDict, total=False):
     articles_recuperes: list[Article]
     articles_pertinents: list[Article]
     nombre_reformulations: int
-    resumes_generes: list[str]
+    resumes_generes: list[ResumeArticle]
     note_finale: str
     message_insuffisance: str | None
 
