@@ -181,7 +181,8 @@ agentic-news-watch/
 │   └── test_api.py
 │
 ├── docs/
-│   └── architecture.md
+│   ├── architecture.md
+│   └── resultats.md
 │
 ├── .dockerignore
 ├── .env.example

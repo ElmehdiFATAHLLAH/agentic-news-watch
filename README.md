@@ -4,7 +4,15 @@ Agentic News Watch est un système intelligent de veille d’actualités dévelo
 
 Le projet recherche des articles récents, filtre les doublons et les contenus hors sujet, puis génère une note de veille concise accompagnée de ses sources.
 
-> Le projet est actuellement en cours de développement.
+## Fonctionnement
+
+1. Un agent recherche les articles récents avec Tavily et lit en entier ceux dont
+   l'extrait est trop court.
+2. Les doublons sont retirés, puis Gemini écarte les articles hors sujet.
+3. S'il reste moins de trois articles, la requête est reformulée, deux fois au maximum.
+4. Chaque article retenu est résumé, puis la note est rédigée avec ses sources.
+
+L'architecture est décrite dans [docs/architecture.md](docs/architecture.md).
 
 ## Lancer les tests
 
@@ -29,6 +37,8 @@ Pour lancer un seul fichier de tests sous Windows :
 ```powershell
 .venv\Scripts\python -m pytest tests/test_deduplication.py
 ```
+
+Les tests fonctionnent sans clé API. Internet sert uniquement à l'installation.
 
 ## Workflow LangGraph
 
@@ -89,7 +99,8 @@ interactive est disponible sur `http://localhost:8000/docs`.
 
 Remplir `LANGSMITH_API_KEY` et mettre `LANGSMITH_TRACING=true` dans `.env`. Chaque
 appel à `POST /veille` apparaît alors dans le projet `LANGSMITH_PROJECT`, avec la
-durée et les tokens de chaque étape. Une clé refusée n'empêche pas la note d'être
+durée et les tokens de chaque étape. `LANGSMITH_ENDPOINT` doit correspondre au
+serveur du compte, par exemple `https://eu.api.smith.langchain.com` pour l'Europe. Une clé refusée n'empêche pas la note d'être
 produite.
 
 ## Évaluation
@@ -97,6 +108,7 @@ produite.
 Les expériences comparent deux modèles et deux prompts de résumé, sur 15 sujets
 et 20 articles de CNN/DailyMail. Les données sont sauvegardées dans
 `data/evaluation`. Les quatre configurations utilisent donc les mêmes articles.
+Les résultats sont présentés dans [docs/resultats.md](docs/resultats.md).
 
 ```powershell
 .venv\Scripts\python -m pip install -e ".[dev,evaluation]"
@@ -124,5 +136,3 @@ docker run --rm -p 8000:8000 --env-file .env agentic-news-watch
 
 L'image contient les données mock. Les clés sont lues au démarrage et ne sont pas
 copiées dans l'image.
-
-Les tests fonctionnent sans clé API. Internet sert uniquement à l'installation.
