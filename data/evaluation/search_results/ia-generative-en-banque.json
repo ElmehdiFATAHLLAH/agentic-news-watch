@@ -1,0 +1,53 @@
+{
+  "sujet": "IA générative en banque",
+  "articles": [
+    {
+      "titre": "Generative AI in Banking: Use Cases, Examples and ROI",
+      "url": "https://sombrainc.com/blog/generative-ai-in-banking",
+      "resume": "That’s the thread we follow through this generative AI in banking guide. A contact center, a commercial credit team and a wealth management desk read different documents and answer to different rules, so we take the use cases one by one. For each of them, we ask what the model prepares, who checks it and what that person needs to see. The answers will help you pick a first project, and they also explain why so many pilots stop before production. [...] \n\n# Generative AI in banking at a glance\nGenerative AI in banking is the use of large language models to find information, summarize long documents, draft reports and support operational work. Retail teams apply it to customer service, commercial banking teams to KYC reviews and credit memos, payment operations to exception handling, financial crime teams to AML investigations, and wealth managers to client preparation. The model prepares the work, while people keep the regulated and high-impact decisions. [...] \n# Highest-value generative AI use cases in banking\n## 1. KYC and customer due diligence\nA model can do the collecting and the first comparison. It extracts names and ownership shares, notices that the registry lists a director the customer didn’t mention, and drafts a risk narrative in which every statement links back to a page. So the analyst opens a finished pack with the contradictions already marked.",
+      "pertinent": false
+    },
+    {
+      "titre": "AI in Banking: What Banks Actually Use It For (2026) | BankingNewsAI",
+      "url": "https://www.bankingnewsai.com/ai-in-banking",
+      "resume": "# What is AI in banking?\nat most large banks for a decade); generative AI, meaning large language models that draft, summarise, search and answer for employees and customers (in production at 206 of the 326 banks profiled here); and agentic AI, software agents that carry out multi-step processes with a human approving the result (in production at a minority, led by Huntington, Santander, JPMorgan and American Express). [...] Banks did not retrain them; they built a platform layer that routes employee prompts to models from OpenAI, Anthropic and Google with the bank's data and controls around them: JPMorgan's LLM Suite, Citi Stylus Workspaces, Goldman's GS AI Assistant, BNY's Eliza, Morgan Stanley's advisor assistants. The work is drafting, summarising calls and documents, searching policies, reviewing code and answering customers in natural language. [...] The adoption path is the same at almost every bank on the record, and it explains why the generations coexist. A bank starts with the models it already had, adds an enterprise assistant for employees (the vendor most often named is Microsoft Copilot, then a bank-built layer over OpenAI, Anthropic or Google models), measures adoption and hours saved for a year, and only then wires a model to its systems as an agent with a human sign-off.",
+      "pertinent": false
+    },
+    {
+      "titre": "From AI use cases to AI-driven banks",
+      "url": "https://tabinsights.com/article/from-ai-use-cases-to-ai-driven-banks",
+      "resume": "Intelligent data extraction and AI-driven assessment speed up lending decisions, as AI applications span assessment, origination, underwriting and model risk governance. GenAI also speeds up credit memo drafting and RM-facing insights, while real-time decision engines are becoming a benchmark in personal credit. A key shift is how banks balance automation with human oversight and monitor AI applications. [...] GXBank's dual GenAI framework automates fraud management processes, strengthens risk assessments and generates data driven recommendations for review. This pattern is emerging across leading banks, with AI automating analysis while humans retain responsibility for reasoning and review.\n\nOperational excellence and infrastructure: The biggest enablers for AI scale are the underlying data and core foundation, cloud infrastructure and model management capability. [...] \"The most important part is to get the data right,\" he said.\n\nKasikornbank illustrates a different route to scale: through people as well as platforms. Embedding GenAI into everyday workflows allows staff across 22 divisions to build hundreds of use cases themselves. The bank scaled from roughly 55 use cases and 31 full-time-equivalent (FTE) hours in time savings in 2024 to 500 use cases and 191 FTE avoided in 2025 — a tenfold increase in use cases within a year.",
+      "pertinent": false
+    },
+    {
+      "titre": "Encadrement Stages, PFE, Mémoires & projets on Facebook: \"Sujet de PFE : IA Générative en Analyse Financière et Prévision des Risques de Marché Description : …\"",
+      "url": "https://www.facebook.com/assistanceinformaique/posts/sujet-de-pfe-ia-g%C3%A9n%C3%A9rative-en-analyse-financi%C3%A8re-et-pr%C3%A9vision-des-risques-de-mar/1237953798796897",
+      "resume": "Sujet de PFE : IA Générative en Analyse Financière et Prévision des Risques de Marché\nDescription : Évaluation de la performance des modèles de langage larges dans l'analyse des états financiers, la détection des signaux d'alerte précoce et la prévision des risques financiers.\nTechnologies : Python, TensorFlow/PyTorch, modèles LLM (GPT-4, Llama 3), Power BI, SQL\nEncadrement - Assistance - Formation - Développement - Stage professionnels [...] Sujet de PFE : Détection des Fraudes Financières par Apprentissage Profond et Analyse de Réseaux\nDescription : Conception d'un modèle de détection des anomalies dans les transactions bancaires, les paiements en ligne et les déclarations fiscales, avec réduction des faux positifs.\nTechnologies : Python, Scikit-learn, Isolation Forest, Réseaux de neurones, Graph Neural Networks\nEncadrement - Assistance - Formation - Développement - Stage professionnels [...] Sujet de PFE : L'Impact de la Révolution IA sur l'Emploi et les Compétences dans le Secteur Financier\nDescription : Cartographie des métiers transformés ou menacés par l'IA dans la banque et la finance, et définition des plans de reconversion nécessaires.\nTechnologies : Prospective, Méthodes Delphi, Enquêtes, Entretiens, Analyse des compétences\nEncadrement - Assistance - Formation - Développement - Stage professionnels",
+      "pertinent": false
+    },
+    {
+      "titre": "2026, l'année des véritables débuts de l'inférence locale | LeMagIT",
+      "url": "https://www.lemagit.fr/tribune/2026-lannee-des-veritables-debuts-de-linference-locale",
+      "resume": "krungchingpixs - stock.adobe.com",
+      "pertinent": false
+    },
+    {
+      "titre": "Arnaques Boxing Day 2026 et retours IA : guide complet",
+      "url": "https://www.pryv.ai/guides/arnaques-boxing-day-2026-faux-sites-ia-sms-livraison-retours",
+      "resume": "# À retenir\n- L’Australian Banking Association (ABA) avertit les acheteurs du Boxing Day 2026 que les escrocs utilisent l’IA générative pour cloner des boutiques réelles et envoyer de fausses confirmations de commande coûteuses afin de déclencher un clic paniqué.\n- Les faux SMS Royal Mail, Canada Post et Australia Post évoquant un colis manqué ou des frais de douane explosent du 26 au 31 décembre pour voler cartes bancaires et codes de sécurité. [...] \n# Les quatre grandes arnaques du Boxing Day 2026 au Royaume-Uni, au Canada et en Australie\nEn Australie, l’Australian Banking Association (ABA) a publié une alerte dédiée au Boxing Day soulignant que l’IA générative a fait disparaître les fautes d’orthographe grossières et les logos flous qui trahissaient autrefois les faux sites. Du 26 au 31 décembre, quatre scénarios dominent au Royaume-Uni, au Canada et en Australie :",
+      "pertinent": false
+    },
+    {
+      "titre": "L'intelligence artificielle s'invite dans les banques centrales - L'Agefi",
+      "url": "https://www.agefi.fr/news/economie-marches/lintelligence-artificielle-sinvite-dans-les-banques-centrales",
+      "resume": "Capture d'écran 2026-12-18 154938.png\n\n# L’intelligence artificielle s’invite dans les banques centrales\n\nVice-doyen et professeur d'économie à l’IE University, Galo Nuño vient de concevoir Milton, un banquier central virtuel reposant sur l’intelligence artificielle.\n\nA Madrid\n\nWhite humanoid robot with artificial intelligence in position to\n\nVoir le résumé Abonnés\n\nConnectez-vousou\n\nabonnez-vouspour accéder au résumé de cet article. [...] \n- Galo Nuño a conçu Milton, un prototype de banquier central virtuel utilisant l’intelligence artificielle.\n- Développé avec la technologie Claude d’Anthropic, cet agent doit formuler des prévisions et des recommandations.\n- L'économiste souhaite que ces analyses, qui intéressent déjà des professionnels, soient actualisées toutes les deux semaines.\nUn évènement L’AGEFI\n\nFORUM CHIEF COMPLIANCE OFFICERS\n\n28 janvier 2027 à 8:30 AM\n\nS’inscrire",
+      "pertinent": false
+    },
+    {
+      "titre": "Chase CPO utilise un agent IA quotidiennement, tandis que la banque restreint l'accès aux comptes clients | KuCoin",
+      "url": "https://www.kucoin.com/fr/news/flash/chase-cpo-uses-ai-agent-daily-while-bank-restricts-access-to-customer-accounts",
+      "resume": "Le 13 octobre 2026, le PDG de JPMorgan Chase, Jamie Dimon, a déclaré que des agents externes n'auront pas accès aux comptes clients, en raison de risques sécuritaires. Les agents externes sont également interdits de traiter les paiements.  \nLa banque autorise l'accès en lecture seule via des connecteurs approuvés tels que Plaid. Ses outils internes d'intelligence artificielle, notamment LLM Suite, restent intégrés à ses opérations. [...] \n# Chase CPO utilise un agent IA quotidiennement, tandis que la banque restreint l'accès aux comptes clients\niconCryptoBriefing\n\nPartager\n\nMOBILE\n\n\\----\n\nThis is the logo of the coin.\n\nROUTE\n\n\\----\n\nThis is the logo of the coin.\n\nLLM\n\n\\----\n\nThis is the logo of the coin.\n\nLes actualités sur l’IA et la crypto ont émergé le 13 octobre 2026, lorsque Chris Stang, directeur produit numérique de JPMorgan Chase, a confirmé qu’il utilise un agent IA pour des tâches personnelles. [...] La banque bloque toutefois l’accès des agents externes aux comptes clients afin d’éviter les risques de violation de la sécurité. Le PDG Jamie Dimon a déclaré que les agents externes ne peuvent ni traiter les paiements ni accéder aux fonds. Un accès en lecture seule est autorisé via des outils approuvés comme Plaid, tandis que les outils internes d’IA restent actifs.\n\nSource:",
+      "pertinent": false
+    }
+  ]
+}

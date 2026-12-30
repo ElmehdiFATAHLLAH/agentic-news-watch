@@ -92,6 +92,27 @@ appel à `POST /veille` apparaît alors dans le projet `LANGSMITH_PROJECT`, avec
 durée et les tokens de chaque étape. Une clé refusée n'empêche pas la note d'être
 produite.
 
+## Évaluation
+
+Les expériences comparent deux modèles et deux prompts de résumé, sur 15 sujets
+et 20 articles de CNN/DailyMail. Les données sont sauvegardées dans
+`data/evaluation`. Les quatre configurations utilisent donc les mêmes articles.
+
+```powershell
+.venv\Scripts\python -m pip install -e ".[dev,evaluation]"
+.venv\Scripts\python -m evaluations.run_experiments --modele-a gemini-3.5-flash-lite --modele-b gemini-3.1-flash-lite --appels-par-minute 14
+```
+
+Les résultats sont écrits dans `data/results` après chaque sujet. En cas d'arrêt
+ou d'erreur, relancer la commande calcule seulement ce qui manque. Supprimer ce
+dossier pour tout recalculer.
+
+- `--sujets 2 --articles 2` fait un essai court.
+- `--langsmith` publie les quatre expériences dans LangSmith.
+
+`python -m evaluations.prepare_data recherches cnn` remplace les données
+sauvegardées par de nouvelles recherches.
+
 ## Docker
 
 Copier `.env.example` vers `.env`, remplir les clés, puis :

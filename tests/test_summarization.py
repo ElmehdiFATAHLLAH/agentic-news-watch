@@ -38,3 +38,15 @@ def test_article_without_text_is_rejected() -> None:
 
     with pytest.raises(ValueError, match="aucun texte"):
         resumer_article(article, FakeModele(None))
+
+
+@pytest.mark.parametrize("version", ["v1", "v2"])
+def test_summary_language(version: str) -> None:
+    modele = FakeModele({"texte": "a"} if version == "v1" else {"puces": ["a"]})
+    article = Article(titre="A", url="https://example.com/a", resume="Texte")
+
+    resumer_article(article, modele, version)
+    resumer_article(article, modele, version, langue="anglais")
+
+    assert "en français" in modele.appels[0]
+    assert "en anglais" in modele.appels[1]
