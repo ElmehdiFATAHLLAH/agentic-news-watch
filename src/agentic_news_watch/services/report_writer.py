@@ -1,9 +1,13 @@
+import re
+
 from langchain_core.language_models import BaseChatModel
 from pydantic import BaseModel, Field
 
 from agentic_news_watch.models.resume import ResumeArticle
 from agentic_news_watch.prompts.report import PROMPT_NOTE
 from agentic_news_watch.services.llm import LLMError, interroger, verifier_texte
+
+MOTIF_SOURCE = re.compile(r"^\d+\. .* : <([^<>\s]+)>$", re.MULTILINE)
 
 
 class PointNote(BaseModel):
@@ -56,6 +60,11 @@ def rediger_note(
         source = resumes[numero - 1]
         lignes.append(f"{position}. {source.titre} : <{source.url}>")
     return "\n".join([*lignes, ""])
+
+
+def extraire_urls(note: str) -> list[str]:
+    """Retourne les URL de la liste des sources de la note."""
+    return MOTIF_SOURCE.findall(note.partition("\n## Sources\n")[2])
 
 
 def _numeroter(resumes: list[ResumeArticle]) -> str:
