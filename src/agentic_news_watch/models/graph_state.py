@@ -11,6 +11,7 @@ class GraphState(TypedDict, total=False):
     requete_courante: str
     historique_requetes: list[str]
     articles_recuperes: list[Article]
+    nouveaux_articles: list[Article]
     articles_pertinents: list[Article]
     nombre_reformulations: int
     resumes_generes: list[ResumeArticle]

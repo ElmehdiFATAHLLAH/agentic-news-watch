@@ -17,6 +17,7 @@ class Settings(BaseSettings):
 
     execution_mode: Literal["mock", "real"] = "mock"
     search_provider: Literal["tavily", "rss"] = "tavily"
+    allowed_article_domains: set[str] = Field(default_factory=set)
     summary_prompt_version: Literal["v1", "v2"] = "v1"
 
     llm_model_a: str | None = None
