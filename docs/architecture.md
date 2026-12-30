@@ -119,6 +119,7 @@ agentic-news-watch/
 │       │
 │       ├── prompts/
 │       │   ├── __init__.py
+│       │   ├── agent.py
 │       │   ├── relevance.py
 │       │   ├── reformulation.py
 │       │   ├── summary_v1.py
@@ -246,6 +247,7 @@ Ce package centralise tous les prompts afin d’éviter de les disperser dans la
 
 Il contient :
 
+- le prompt de l’agent ;
 - le prompt de filtrage de pertinence ;
 - le prompt de reformulation ;
 - le prompt de résumé libre V1 ;
@@ -269,12 +271,14 @@ Le modèle cite les sources par numéro. Les URL sont ajoutées par le code.
 
 ### 4.6 `agents/`
 
-`news_agent.py` contiendra l’agent LangChain capable de choisir entre :
+`news_agent.py` contient l’agent LangChain qui choisit entre :
 
 - rechercher des actualités ;
 - lire le contenu complet d’un article.
 
 L’agent prend les décisions liées aux outils. Il ne contrôle pas les étapes générales du workflow.
+
+Il lance une seule recherche par requête et lit trois articles au maximum. Il ne peut lire que les URL trouvées par la recherche.
 
 ### 4.7 `graph/`
 
@@ -374,7 +378,7 @@ Nombre de reformulations < 2 ?
 
 #### `rechercher`
 
-- lance la recherche avec la requête courante ;
+- confie à l’agent la recherche et la lecture des articles trop courts ;
 - utilise le mode réel ou mock selon la configuration ;
 - ajoute les nouveaux résultats à l’état.
 
@@ -394,7 +398,7 @@ Nombre de reformulations < 2 ?
 
 #### `resumer`
 
-- lit un article si son extrait est insuffisant ;
+- utilise le texte complet si l’agent a lu l’article, sinon l’extrait ;
 - applique le prompt V1 ou V2 ;
 - conserve l’URL associée à chaque résumé.
 

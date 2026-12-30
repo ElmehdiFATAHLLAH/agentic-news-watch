@@ -18,7 +18,7 @@ def creer_graphe(
     """Assemble et compile le workflow de veille."""
     if modele is None:
         modele = creer_modele(settings)
-    noeuds = Noeuds(settings, agent or creer_agent(settings), modele)
+    noeuds = Noeuds(settings, agent or creer_agent(settings, modele), modele)
     graphe = StateGraph(GraphState)
     graphe.add_node("rechercher", noeuds.rechercher)
     graphe.add_node("filtrer", noeuds.filtrer)

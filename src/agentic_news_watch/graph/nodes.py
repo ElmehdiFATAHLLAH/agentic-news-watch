@@ -25,15 +25,21 @@ class Noeuds:
     modele: BaseChatModel
 
     def rechercher(self, state: GraphState) -> GraphState:
-        lot = self.agent.rechercher(state["requete_courante"])
+        collecte = self.agent.collecter(
+            state["sujet_initial"], state["requete_courante"]
+        )
         logger.info(
-            "Recherche %d : %d résultats", state["nombre_reformulations"] + 1, len(lot)
+            "Recherche %d : %d résultats, %d articles lus",
+            state["nombre_reformulations"] + 1,
+            len(collecte.articles),
+            len(collecte.textes),
         )
         precedents = state["articles_recuperes"]
-        uniques = supprimer_doublons([*precedents, *lot])
+        uniques = supprimer_doublons([*precedents, *collecte.articles])
         return {
             "articles_recuperes": uniques,
             "nouveaux_articles": uniques[len(precedents) :],
+            "textes_complets": {**state["textes_complets"], **collecte.textes},
         }
 
     def filtrer(self, state: GraphState) -> GraphState:
@@ -64,7 +70,8 @@ class Noeuds:
     def resumer(self, state: GraphState) -> GraphState:
         resumes = []
         for article in state["articles_pertinents"]:
-            texte = self.agent.texte(article)
+            lu = state["textes_complets"].get(article.url, "")
+            texte = max(lu, article.resume.strip(), key=len)
             if texte:
                 resumes.append(
                     resumer_article(

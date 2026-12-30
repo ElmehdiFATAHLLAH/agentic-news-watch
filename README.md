@@ -40,7 +40,8 @@ les textes sont générés par Gemini.
 
 En mode réel, configurer `EXECUTION_MODE=real`, `TAVILY_API_KEY`,
 `GOOGLE_API_KEY` et `LLM_MODEL_A` dans le fichier local `.env`.
-Pour les extraits de moins de 200 caractères, l'article est lu en entier.
+Un agent lance la recherche et choisit les articles à lire en entier, trois au
+maximum par recherche.
 `ALLOWED_ARTICLE_DOMAINS=["example.com"]` limite la lecture à certains domaines.
 Les appels réels consomment les quotas des fournisseurs, et
 `LLM_REQUESTS_PER_MINUTE` limite le rythme des appels à Gemini.

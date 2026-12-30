@@ -1,5 +1,6 @@
 from collections.abc import Callable
 
+from langchain_core.messages import AIMessage
 from langchain_core.runnables import RunnableLambda
 
 
@@ -39,3 +40,28 @@ class FakeModeleParSchema:
 
     def compter(self, schema: str) -> int:
         return sum(nom == schema for nom, _ in self.appels)
+
+
+def appel_outil(nom: str, **arguments: str) -> AIMessage:
+    """Message du modèle qui demande l'utilisation d'un outil."""
+    appel = {"name": nom, "args": arguments, "id": f"{nom}-{arguments}"}
+    return AIMessage(content="", tool_calls=[appel])
+
+
+class FakeModeleAgent:
+    """Joue les choix d'outils prévus, puis termine."""
+
+    def __init__(self, *choix: AIMessage | Exception) -> None:
+        self.choix = iter(choix)
+        self.retours: list[str] = []
+
+    def bind_tools(self, tools: list, **options: object) -> RunnableLambda:
+        def repondre(messages: list) -> AIMessage:
+            if messages[-1].type == "tool":
+                self.retours.append(messages[-1].content)
+            choix = next(self.choix, AIMessage(content="terminé"))
+            if isinstance(choix, Exception):
+                raise choix
+            return choix.model_copy(update={"id": None})
+
+        return RunnableLambda(repondre)
