@@ -8,6 +8,6 @@ app = FastAPI(
 
 
 @app.get("/health")
-def health_check():
+def health_check() -> dict[str, str]:
     """Vérifie que l'API est disponible"""
     return {"status": "ok"}

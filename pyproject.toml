@@ -57,3 +57,7 @@ python_version = "3.11"
 strict = true
 packages = ["agentic_news_watch"]
 mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = "tavily.*"
+ignore_missing_imports = true
