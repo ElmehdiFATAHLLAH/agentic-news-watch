@@ -10,6 +10,7 @@ def test_create_initial_state() -> None:
     assert state["requete_courante"] == "IA générative en banque"
     assert state["historique_requetes"] == ["IA générative en banque"]
     assert state["articles_recuperes"] == []
+    assert state["textes_complets"] == {}
     assert state["articles_pertinents"] == []
     assert state["nombre_reformulations"] == 0
     assert state["resumes_generes"] == []

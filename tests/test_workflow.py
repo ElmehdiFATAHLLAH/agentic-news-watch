@@ -1,16 +1,27 @@
 import pytest
 
-from agentic_news_watch.agents.news_agent import NewsAgent
+from agentic_news_watch.agents.news_agent import Collecte
 from agentic_news_watch.config import Settings
 from agentic_news_watch.graph.workflow import creer_graphe
 from agentic_news_watch.models.article import Article
 from agentic_news_watch.models.graph_state import create_initial_state
-from agentic_news_watch.tools.article_reader import ArticleReadError
-from tests.fake_llm import FakeModele
+from tests.fake_llm import FakeModele, FakeModeleAgent, appel_outil
 
 
-class Scenario:
-    def __init__(self, *reponses):
+class FakeAgent:
+    """Remplace l'agent par des articles fixes."""
+
+    def __init__(self, recherche, textes=None):
+        self.recherche = recherche
+        self.textes = textes or {}
+
+    def collecter(self, sujet, requete):
+        return Collecte(self.recherche(requete), self.textes)
+
+
+class Scenario(FakeModeleAgent):
+    def __init__(self, *reponses, choix=()):
+        super().__init__(*choix)
         self.reponses = iter(reponses)
         self.appels = []
 
@@ -37,6 +48,10 @@ def test_graphe_mock_v2():
         {"puces": ["Tests bancaires"]},
         {"puces": ["Gouvernance"]},
         {"points": [{"texte": "Expérimentations", "sources": [1, 2, 3]}]},
+        choix=[
+            appel_outil("rechercher_actualites"),
+            appel_outil("lire_article", url="https://example.com/banque-assistant-ia"),
+        ],
     )
     graphe = creer_graphe(config(summary_prompt_version="v2"), modele)
     resultat = graphe.invoke(create_initial_state("IA générative en banque"))
@@ -53,7 +68,7 @@ def test_cumul_et_doublons():
         Article(titre=t, url=f"https://example.com/{t}", resume=t * 250) for t in "abc"
     ]
     lots = {"sujet": [a, a, c], "suite": [a, b]}
-    agent = NewsAgent(lots.__getitem__, lambda url: pytest.fail("Lecture inutile"))
+    agent = FakeAgent(lots.__getitem__)
     modele = Scenario(
         decisions(True, False),
         {"requete": "suite"},
@@ -79,7 +94,7 @@ def test_limite_sans_resultat(limite):
 
     modele = Scenario({"requete": "suite"}, {"requete": "fin"})
     graphe = creer_graphe(
-        config(max_reformulations=limite), modele, NewsAgent(chercher, str)
+        config(max_reformulations=limite), modele, FakeAgent(chercher)
     )
     resultat = graphe.invoke(create_initial_state("sujet"))
     assert requetes == ["sujet", "suite", "fin"][: limite + 1]
@@ -88,12 +103,16 @@ def test_limite_sans_resultat(limite):
     assert "Aucun article" in resultat["note_finale"]
 
 
-def test_lecture_indisponible_et_note_partielle():
-    def lire(url):
-        raise ArticleReadError()
-
+@pytest.mark.parametrize(
+    ("textes", "attendu"),
+    [
+        ({}, "extrait court"),
+        ({"https://example.com/a": "Texte complet lu"}, "Texte complet lu"),
+    ],
+)
+def test_texte_utilise_et_note_partielle(textes, attendu):
     article = Article(titre="A", url="https://example.com/a", resume="extrait court")
-    agent = NewsAgent(lambda q: [article], lire)
+    agent = FakeAgent(lambda q: [article], textes)
     modele = Scenario(
         decisions(True),
         {"texte": "Résumé"},
@@ -101,7 +120,7 @@ def test_lecture_indisponible_et_note_partielle():
     )
     graphe = creer_graphe(config(max_reformulations=0), modele, agent)
     resultat = graphe.invoke(create_initial_state("sujet"))
-    assert "extrait court" in modele.appels[1][0]
+    assert attendu in modele.appels[1][0]
     assert "Sources insuffisantes" in resultat["note_finale"]
     assert article.url in resultat["note_finale"]
 
@@ -114,7 +133,7 @@ def test_requete_repetee_arrete_la_recherche():
         return []
 
     graphe = creer_graphe(
-        config(), Scenario({"requete": "Sujet !"}), NewsAgent(chercher, str)
+        config(), Scenario({"requete": "Sujet !"}), FakeAgent(chercher)
     )
     resultat = graphe.invoke(create_initial_state("sujet"))
     assert requetes == ["sujet"]
