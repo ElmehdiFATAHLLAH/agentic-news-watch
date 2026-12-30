@@ -56,4 +56,33 @@ etat = graphe.invoke(create_initial_state("IA générative en banque"))
 print(etat["note_finale"])
 ```
 
+## API
+
+Choisir une clé d'accès et la placer dans `API_ACCESS_KEY` du fichier `.env`, puis
+lancer le serveur :
+
+```powershell
+.venv\Scripts\python -m uvicorn agentic_news_watch.main:app
+```
+
+Demander une note :
+
+```bash
+curl -X POST http://localhost:8000/veille \
+  -H "X-API-Key: votre-cle" \
+  -H "Content-Type: application/json" \
+  -d '{"sujet": "cybersécurité"}'
+```
+
+La réponse contient la note en Markdown, les sources citées, le nombre de
+reformulations et un message si les sources sont insuffisantes. La documentation
+interactive est disponible sur `http://localhost:8000/docs`.
+
+| Code | Signification |
+|---|---|
+| 401 | Clé d'accès absente ou incorrecte |
+| 422 | Sujet vide ou trop long |
+| 502 | Échec de la recherche ou du modèle |
+| 503 | Configuration du serveur incomplète |
+
 Les tests fonctionnent sans clé API. Internet sert uniquement à l'installation.
