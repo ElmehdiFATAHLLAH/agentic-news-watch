@@ -85,4 +85,16 @@ interactive est disponible sur `http://localhost:8000/docs`.
 | 502 | Échec de la recherche ou du modèle |
 | 503 | Configuration du serveur incomplète |
 
+## Docker
+
+Copier `.env.example` vers `.env`, remplir les clés, puis :
+
+```bash
+docker build -t agentic-news-watch .
+docker run --rm -p 8000:8000 --env-file .env agentic-news-watch
+```
+
+L'image contient les données mock. Les clés sont lues au démarrage et ne sont pas
+copiées dans l'image.
+
 Les tests fonctionnent sans clé API. Internet sert uniquement à l'installation.

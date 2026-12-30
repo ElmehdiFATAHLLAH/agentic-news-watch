@@ -16,3 +16,7 @@ htmlcov
 data/results
 tests
 docs
+presentation
+evaluations
+data/evaluation
+*.docx

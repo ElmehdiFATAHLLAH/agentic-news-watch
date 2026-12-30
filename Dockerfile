@@ -11,6 +11,7 @@ RUN addgroup --system appgroup \
 
 COPY pyproject.toml README.md ./
 COPY src/ ./src/
+COPY data/mocks/ ./data/mocks/
 
 RUN python -m pip install --upgrade pip \
     && python -m pip install .
@@ -18,5 +19,8 @@ RUN python -m pip install --upgrade pip \
 USER appuser
 
 EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
+    CMD ["python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
 
 CMD ["uvicorn", "agentic_news_watch.main:app", "--host", "0.0.0.0", "--port", "8000"]
