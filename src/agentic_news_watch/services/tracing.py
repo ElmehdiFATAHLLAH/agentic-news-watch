@@ -11,9 +11,9 @@ logger = logging.getLogger(__name__)
 
 
 @lru_cache
-def _client(cle: str) -> Client:
+def _client(cle: str, serveur: str) -> Client:
     """Partage un client entre les exécutions."""
-    return Client(api_key=cle)
+    return Client(api_key=cle, api_url=serveur)
 
 
 def creer_client_langsmith(settings: Settings) -> Client:
@@ -21,7 +21,7 @@ def creer_client_langsmith(settings: Settings) -> Client:
         cle := settings.langsmith_api_key.get_secret_value().strip()
     ):
         raise ValueError("La clé LANGSMITH_API_KEY est absente de la configuration.")
-    return _client(cle)
+    return _client(cle, settings.langsmith_endpoint)
 
 
 @contextmanager
