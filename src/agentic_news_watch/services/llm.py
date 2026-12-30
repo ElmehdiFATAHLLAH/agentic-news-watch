@@ -42,7 +42,7 @@ def creer_modele(settings: Settings, nom: str | None = None) -> BaseChatModel:
         google_api_key=cle,
         temperature=0,
         timeout=30,
-        max_retries=2,
+        max_retries=5,
         rate_limiter=_limiteur(nom_modele, settings.llm_requests_per_minute),
     )
 
