@@ -7,7 +7,7 @@ from langsmith.run_helpers import get_tracing_context
 
 from agentic_news_watch.config import Settings
 from agentic_news_watch.services import tracing
-from agentic_news_watch.services.tracing import tracer
+from agentic_news_watch.services.tracing import creer_client_langsmith, tracer
 
 
 def config(**valeurs: object) -> Settings:
@@ -30,7 +30,7 @@ class FakeClient(Client):
 
 def test_runs_are_sent_to_the_project(monkeypatch: pytest.MonkeyPatch) -> None:
     client = FakeClient()
-    monkeypatch.setattr(tracing, "_client", lambda cle: client)
+    monkeypatch.setattr(tracing, "_client", lambda cle, serveur: client)
     settings = config(
         langsmith_tracing=True, langsmith_api_key="cle", langsmith_project="projet"
     )
@@ -55,3 +55,13 @@ def test_missing_key_disables_tracing(caplog: pytest.LogCaptureFixture) -> None:
         assert get_tracing_context()["enabled"] is False
 
     assert "LANGSMITH_API_KEY" in caplog.text
+
+
+def test_client_uses_the_configured_server() -> None:
+    serveur = "https://aws.api.smith.langchain.com"
+
+    client = creer_client_langsmith(
+        config(langsmith_api_key="cle", langsmith_endpoint=serveur)
+    )
+
+    assert client.api_url == serveur

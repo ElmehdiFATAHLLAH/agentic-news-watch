@@ -32,6 +32,7 @@ class Settings(BaseSettings):
 
     langsmith_tracing: bool = False
     langsmith_project: str = "agentic-news-watch"
+    langsmith_endpoint: str = "https://api.smith.langchain.com"
 
     mocks_dir: Path = Path("data/mocks")
 
