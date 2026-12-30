@@ -85,6 +85,13 @@ interactive est disponible sur `http://localhost:8000/docs`.
 | 502 | Échec de la recherche ou du modèle |
 | 503 | Configuration du serveur incomplète |
 
+## Suivi avec LangSmith
+
+Remplir `LANGSMITH_API_KEY` et mettre `LANGSMITH_TRACING=true` dans `.env`. Chaque
+appel à `POST /veille` apparaît alors dans le projet `LANGSMITH_PROJECT`, avec la
+durée et les tokens de chaque étape. Une clé refusée n'empêche pas la note d'être
+produite.
+
 ## Docker
 
 Copier `.env.example` vers `.env`, remplir les clés, puis :

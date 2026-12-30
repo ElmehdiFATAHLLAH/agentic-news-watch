@@ -133,6 +133,7 @@ agentic-news-watch/
 │       │   ├── relevance.py
 │       │   ├── reformulation.py
 │       │   ├── summarization.py
+│       │   ├── tracing.py
 │       │   └── report_writer.py
 │       │
 │       ├── agents/
@@ -264,6 +265,7 @@ Ce package contient la logique métier réutilisable.
 - `reformulation.py` : proposition d’une nouvelle requête.
 - `summarization.py` : génération des résumés avec V1 ou V2.
 - `report_writer.py` : rédaction de la note finale.
+- `tracing.py` : envoi des exécutions à LangSmith.
 
 La déduplication doit rester déterministe et ne doit pas dépendre d’un LLM.
 
