@@ -27,13 +27,18 @@ def resumer_article(
     modele: BaseChatModel,
     version: Literal["v1", "v2"] = "v1",
     texte_complet: str | None = None,
+    langue: str = "français",
 ) -> ResumeArticle:
     """Résume un article en gardant son URL d'origine."""
     texte = (texte_complet or article.resume).strip()
     if not texte:
         raise ValueError("L'article ne contient aucun texte à résumer.")
 
-    variables: dict[str, object] = {"titre": article.titre, "texte": texte}
+    variables: dict[str, object] = {
+        "titre": article.titre,
+        "texte": texte,
+        "langue": langue,
+    }
     if version == "v1":
         points = [interroger(modele, PROMPT_RESUME_V1, ResumeLibre, variables).texte]
     else:

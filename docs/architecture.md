@@ -157,13 +157,18 @@ agentic-news-watch/
 │   │   └── article_contents/
 │   ├── evaluation/
 │   │   ├── watch_topics.json
+│   │   ├── search_results/
 │   │   └── cnn_dailymail_sample.json
 │   └── results/
 │
 ├── evaluations/
+│   ├── donnees.py
+│   ├── prepare_data.py
+│   ├── mesures.py
 │   ├── evaluate_watch.py
 │   ├── evaluate_summaries.py
 │   ├── evaluators.py
+│   ├── langsmith_export.py
 │   └── run_experiments.py
 │
 ├── tests/
@@ -468,7 +473,9 @@ Les quatre expériences seront :
 | 3 | Modèle B | V1 libre |
 | 4 | Modèle B | V2 contraint |
 
-Les quatre configurations utiliseront exactement les mêmes sujets et données sauvegardées.
+Les quatre configurations utilisent exactement les mêmes sujets et données sauvegardées.
+
+Les résumés de CNN/DailyMail sont générés en anglais, la langue des références. La latence ne compte pas l’attente imposée par le quota de l’API.
 
 ## 9. Sécurité et configuration
 

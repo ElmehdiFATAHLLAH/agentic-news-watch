@@ -1,0 +1,53 @@
+{
+  "sujet": "semi-conducteurs",
+  "articles": [
+    {
+      "titre": "Cycle des semi-conducteurs : pourquoi il y a des chutes",
+      "url": "https://www.andlil.com/cycle-semi-conducteurs-302159.html",
+      "resume": "# Semi-conducteurs : un marché qui avance par cycles\n## Qu’est-ce que le cycle des semi-conducteurs ?\nLe plus vif est celui de la mémoire. Une puce mémoire ressemble beaucoup à celle du voisin, et se vend au prix du jour. L’histoire de Micron, fabricant américain de mémoires, en donne la mesure : 30,4 milliards de dollars de ventes sur l’exercice 2018, 15,5 milliards et une lourde perte sur l’exercice 2023, puis 133,2 milliards sur l’exercice 2026. La même maison, le même métier. [...] Les puces plus discrètes, celles qui règlent un moteur ou une alimentation électrique, bougent moins, mais elles bougent. Leurs clients remplissent leurs armoires quand ils craignent de manquer, puis vident ces réserves avant de repasser commande. Les forces et faiblesses de Texas Instruments se comprennent à cette lumière : le carnet raconte parfois l’humeur des magasiniers plus que celle des consommateurs. [...] \n## L’IA met-elle fin au cycle des semi-conducteurs ?\n- Cette fois est différente. La demande se concentre chez quelques géants du cloud, qui signent des accords d’approvisionnement de longue durée. La mémoire empilée à côté des processeurs d’IA demande environ quatre fois plus de place en salle blanche, à capacité égale, que la mémoire courante, ce qui absorbe une partie des capacités nouvelles. Des dirigeants du secteur y voient un changement de fond, pas une vague de plus.",
+      "pertinent": false
+    },
+    {
+      "titre": "CES 2027",
+      "url": "https://www.soitec.com/fr/home/groupe/corporate/nouvelles/evenements/2027/01/06/default-calendar/ces-2027",
+      "resume": "Découvrez les technologies de pointe qui révolutionnent les solutions pour semi-conducteurs et font progresser l'électronique, la 5G et l'IA.\n\nDécouvrez la vaste gamme de produits semi-conducteurs de Soitec, conçus pour stimuler l'innovation dans tous les secteurs (mobile, automobile, industriel & IoT)\n\nSoitec, leader mondial dans le domaine des matériaux semi-conducteurs, qui stimule l'innovation et fournit des solutions de haute performance.",
+      "pertinent": false
+    },
+    {
+      "titre": "La compétition technologique sino-américaine remodèle la chaîne d'approvisionnement mondiale des semi-conducteurs : perspectives sur la technologie, la région et les investissements",
+      "url": "https://www.semiconreport.org/fr/articles/us-china-tech-rivalry-reshaping-semiconductor-supply-chain",
+      "resume": "&lt;SEGMENT id=\"1\"&gt; L'industrie mondiale des semi-conducteurs connaît une refonte structurelle profonde, pilotée par la géopolitique. Avec l'IA, le calcul haute performance et la fabrication avancée devenant les technologies définissantes, les semi-conducteurs ne sont plus seulement un domaine technologique, mais aussi un point stratégique pour la sécurité nationale et la domination économique. [...] Les États-Unis, par des contrôles à l'exportation stricts, visent à limiter l'accès de la Chine aux processeurs d'IA de pointe et aux équipements de fabrication avancée, ce qui affecte directement la capacité d'exportation mondiale de puces. Parallèlement, la Chine accélère la construction d'un écosystème de semi-conducteurs plus autonome grâce à des investissements massifs en R&D et des politiques industrielles, afin de réduire la dépendance vis-à-vis de fournisseurs externes uniques. [...] Analyse des implications régionales\n- Chine : L'objectif est de construire un écosystème semi-conducteur « résilient », en utilisant les orientations politiques pour rattraper et dépasser rapidement dans les domaines de la mémoire, des processus matures et des applications d'IA spécifiques.",
+      "pertinent": false
+    },
+    {
+      "titre": "Semi-conducteurs : les nouvelles restrictions américaines changent-elles la donne ?",
+      "url": "https://www.test-achats.be/invest/investir/actions/articles/restrictions-usa-semi-conducteurs",
+      "resume": "# Quel impact sur le secteur des semi-conducteurs ?\nLe durcissement de régles ne pèsera pas uniformément sur l’ensemble du secteur des semi-conducteurs. Il affecte en priorité les concepteurs de puces d’intelligence artificielle avancées pour centres de données et les fabricants d’équipements de pointe exposés au marché chinois. Il épargne les segments de l’électronique grand public, de l’automobile et de l’industrie. [...] \n# Les segments les plus exposés\n## Concepteurs de puces IA de pointe : NVIDIA, Broadcom et AMD\nPour NVIDIA\n\nLes puces les plus avancées de NVIDIA (Blackwell, 8% de son chiffre d’affaires) étaient déjà interdites d’exportation vers la Chine. Pour elles, rien ne change.  \nDe plus, dans ses prévisions, le groupe avait déjà tenu compte d’une absence totale de ventes à la Chine. L’impact sur les futurs résultats devrait donc être limité.\n\n### Équipementiers de semi-conducteurs : ASML et Applied Materials\n\nASMLet Applied Materials [...] L’Union européenne s’est opposée à l’extra-territorialité du MATCH Act.  \nActuellement, les capacités de production d’ASML sont insuffisantes. Le groupe peut donc continuer à fonctionner sans problémes avec la demande occidentale, taïwanaise et sud-coréenne. Et il a même confirmé son intention d’augmenter de 30% ses capacités de production en 2027 et en 2028.",
+      "pertinent": false
+    },
+    {
+      "titre": "TSMC : le fabricant des puces Apple visé par des pirates",
+      "url": "https://frenchbreaches.com/blog/tsmc-cyberattaque-piratage-fabricant-puces-apple",
+      "resume": "# TSMC menacé par des pirates informatiques\nTSMC\n\n## Un fournisseur incontournable d'Apple et de NVIDIA\n\nFondé en 1987, TSMC est le leader mondial de la fabrication de semi-conducteurs pour le compte d'autres entreprises.\n\nLe groupe fabrique notamment des puces utilisées dans les iPhone, les ordinateurs, les cartes graphiques et les infrastructures d'intelligence artificielle.\n\nApple, AMD et NVIDIA figurent parmi les entreprises qui s'appuient sur ses capacités de production.",
+      "pertinent": false
+    },
+    {
+      "titre": "Rapport sur la taille du marché des semi-conducteurs de mémoire pour la robotique 2032",
+      "url": "https://www.mordorintelligence.com/fr/industry-reports/robotics-memory-semiconductor-market",
+      "resume": "# Tendances et Analyses du Marché\n## Analyse de l'impact des moteurs du marché des semi-conducteurs de mémoire pour la robotique\n#### Expansion de l'automatisation industrielle et des robots collaboratifs\n\nL'automatisation des usines constitue une vaste base de demande pour l'industrie des semi-conducteurs de mémoire pour la robotique. Les usines électriques et électroniques ont installé 142 235 robots industriels en 2025, tandis que les usines automobiles en ont installé 138 429, selon la International Federation of Robotics (IFR). [...] \n#### Contenu mémoire croissant par humanoïde, AMR et robot de vision\n\nLe marché des semi-conducteurs de mémoire pour la robotique profite à la fois de l'augmentation de la mémoire embarquée dans chaque nouvelle machine et de la hausse des livraisons de robots. Micron s'attend à ce que les robots humanoïdes nécessitent une mémoire et un stockage comparables à ceux des véhicules autonomes, dont les conceptions de niveau 4 et supérieur dépassent généralement 200 Go. [...] \n# Analyse par segment du marché des semi-conducteurs de mémoire pour la robotique\n## Par type de produit :\nLa DRAM représentait 51,29 % des parts du marché des semi-conducteurs de mémoire pour la robotique en 2026, avec un CAGR projeté de 14,02 % sur la période 2027-2032. Sa position reflète la demande de mémoire de travail proche des processeurs dans les robots qui effectuent du calcul et de la perception. La DRAM basse consommation permet aux concepteurs d'augmenter la mémoire embarquée tout en gérant les contraintes énergétiques des machines compactes.",
+      "pertinent": false
+    },
+    {
+      "titre": "Bourse de Séoul : une année 2027 sous tension pour les investisseurs | Le Revenu",
+      "url": "https://www.lerevenu.com/reussir-bourse/points-marches/bourse-de-seoul-une-annee-2027-sous-tension-pour-les-investisseurs",
+      "resume": "# L’intelligence artificielle demeure un moteur de croissance\nSelon l’Institut coréen d’économie industrielle et du commerce (KIET), les exportations sud-coréennes de semi-conducteurs pourraient progresser de 29,9 % en 2027, pour atteindre 669 milliards de dollars. Elles représenteraient alors 50,7 % des exportations nationales. Les besoins croissants en mémoires à haute bande passante (HBM), indispensables au fonctionnement des infrastructures d’intelligence artificielle, soutiennent notamment les perspectives commerciales de Samsung et SK Hynix.",
+      "pertinent": false
+    },
+    {
+      "titre": "Une erreur est survenue | Le Monde Informatique",
+      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/semi-conducteurs-donald-trump-s-apprete-a-renforcer-les-restrictions-americaines-sur-les-exportations-de-puces-vers-la-chine",
+      "resume": "ArticleCybersécurité & Conformité\n\n# Semi-conducteurs : Donald Trump s'apprête à renforcer les restrictions américaines sur les exportations de puces vers la Chine\n\nLe président américain Donald Trump a annoncé son intention de promulguer une nouvelle législation visant à limiter l'accès de la Chine aux semi-conducteurs les plus avancés dédiés à l'intelligence artificielle.\n\nParLouise Costa [...] \n# Un contrôle renforcé sur les puces dédiées à l'IA\nLa législation prévoit notamment de renforcer les restrictions concernant les semi-conducteurs les plus performants, utilisés dans les infrastructures d'intelligence artificielle et les centres de données. Elle étend également les mécanismes de contrôle aux équipements nécessaires à la fabrication de ces composants.",
+      "pertinent": false
+    }
+  ]
+}
