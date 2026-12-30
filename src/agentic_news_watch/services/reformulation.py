@@ -6,6 +6,10 @@ from agentic_news_watch.services.deduplication import normaliser_texte
 from agentic_news_watch.services.llm import LLMError, interroger, verifier_texte
 
 
+class RequeteRepeteeError(LLMError):
+    """Le modèle a proposé une requête déjà utilisée."""
+
+
 class NouvelleRequete(BaseModel):
     """Requête de recherche proposée par le modèle."""
 
@@ -27,5 +31,5 @@ def reformuler_requete(
     requete = verifier_texte(reponse.requete)
 
     if normaliser_texte(requete) in {normaliser_texte(r) for r in historique}:
-        raise LLMError("Le modèle a répété une requête déjà utilisée.")
+        raise RequeteRepeteeError("Le modèle a répété une requête déjà utilisée.")
     return requete

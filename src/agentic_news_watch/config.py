@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr
@@ -22,6 +23,7 @@ class Settings(BaseSettings):
 
     llm_model_a: str | None = None
     llm_model_b: str | None = None
+    llm_requests_per_minute: int = Field(default=5, ge=0)
 
     google_api_key: SecretStr | None = None
     tavily_api_key: SecretStr | None = None
@@ -30,6 +32,8 @@ class Settings(BaseSettings):
 
     langsmith_tracing: bool = False
     langsmith_project: str = "agentic-news-watch"
+
+    mocks_dir: Path = Path("data/mocks")
 
     min_relevant_articles: int = Field(default=3, ge=1)
     max_reformulations: int = Field(default=2, ge=0, le=2)

@@ -1,8 +1,10 @@
 import re
+from functools import lru_cache
 from typing import TypeVar
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.rate_limiters import InMemoryRateLimiter
 from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import BaseModel
 
@@ -17,6 +19,14 @@ class LLMError(RuntimeError):
     """Le modèle a échoué ou sa réponse est inutilisable."""
 
 
+@lru_cache
+def _limiteur(nom_modele: str, par_minute: int) -> InMemoryRateLimiter | None:
+    """Partage un limiteur entre les exécutions d'un même modèle."""
+    if par_minute == 0:
+        return None
+    return InMemoryRateLimiter(requests_per_second=par_minute / 60, max_bucket_size=1)
+
+
 def creer_modele(settings: Settings, nom: str | None = None) -> BaseChatModel:
     """Crée le modèle Gemini demandé, ou le modèle A par défaut."""
     nom_modele = nom or settings.llm_model_a
@@ -27,7 +37,14 @@ def creer_modele(settings: Settings, nom: str | None = None) -> BaseChatModel:
     ):
         raise ValueError("La clé GOOGLE_API_KEY est absente de la configuration.")
 
-    return ChatGoogleGenerativeAI(model=nom_modele, google_api_key=cle, temperature=0)
+    return ChatGoogleGenerativeAI(
+        model=nom_modele,
+        google_api_key=cle,
+        temperature=0,
+        timeout=30,
+        max_retries=2,
+        rate_limiter=_limiteur(nom_modele, settings.llm_requests_per_minute),
+    )
 
 
 def interroger(

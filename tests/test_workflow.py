@@ -104,3 +104,19 @@ def test_lecture_indisponible_et_note_partielle():
     assert "extrait court" in modele.appels[1][0]
     assert "Sources insuffisantes" in resultat["note_finale"]
     assert article.url in resultat["note_finale"]
+
+
+def test_requete_repetee_arrete_la_recherche():
+    requetes = []
+
+    def chercher(q):
+        requetes.append(q)
+        return []
+
+    graphe = creer_graphe(
+        config(), Scenario({"requete": "Sujet !"}), NewsAgent(chercher, str)
+    )
+    resultat = graphe.invoke(create_initial_state("sujet"))
+    assert requetes == ["sujet"]
+    assert resultat["nombre_reformulations"] == 1
+    assert "Sources insuffisantes" in resultat["note_finale"]

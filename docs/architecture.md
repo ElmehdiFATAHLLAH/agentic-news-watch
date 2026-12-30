@@ -111,9 +111,11 @@ agentic-news-watch/
 │       │
 │       ├── tools/
 │       │   ├── __init__.py
-│       │   ├── search.py
-│       │   ├── reader.py
-│       │   └── mocks.py
+│       │   ├── tavily_search.py
+│       │   ├── article_reader.py
+│       │   ├── mock_search.py
+│       │   ├── mock_reader.py
+│       │   └── selection.py
 │       │
 │       ├── prompts/
 │       │   ├── __init__.py
@@ -231,9 +233,10 @@ L’état du graphe devra conserver :
 
 Ce package contient les outils utilisables par l’agent.
 
-- `search.py` : recherche d’articles avec Tavily ou une source réelle.
-- `reader.py` : récupération et nettoyage du contenu d’un article.
-- `mocks.py` : versions hors ligne utilisant les fichiers JSON sauvegardés.
+- `tavily_search.py` : recherche d’articles avec Tavily.
+- `article_reader.py` : récupération et nettoyage du contenu d’un article.
+- `mock_search.py` et `mock_reader.py` : versions hors ligne utilisant les fichiers JSON sauvegardés.
+- `selection.py` : choix des outils réels ou mock selon la configuration.
 
 Les outils réels et mock devront retourner des structures compatibles afin que le reste de l’application ne dépende pas du mode choisi.
 
@@ -386,7 +389,8 @@ Nombre de reformulations < 2 ?
 
 - produit une nouvelle requête à partir du sujet initial ;
 - évite de reproduire exactement une ancienne requête ;
-- incrémente le compteur de reformulations.
+- incrémente le compteur de reformulations ;
+- passe directement au résumé si le modèle répète une ancienne requête.
 
 #### `resumer`
 
