@@ -7,7 +7,10 @@ from agentic_news_watch.agents.news_agent import NewsAgent
 from agentic_news_watch.config import Settings
 from agentic_news_watch.models.graph_state import GraphState
 from agentic_news_watch.services.deduplication import supprimer_doublons
-from agentic_news_watch.services.reformulation import reformuler_requete
+from agentic_news_watch.services.reformulation import (
+    RequeteRepeteeError,
+    reformuler_requete,
+)
 from agentic_news_watch.services.relevance import evaluer_pertinence
 from agentic_news_watch.services.report_writer import rediger_note
 from agentic_news_watch.services.summarization import resumer_article
@@ -21,38 +24,46 @@ class Noeuds:
     agent: NewsAgent
     modele: BaseChatModel
 
-    def rechercher(self, etat: GraphState) -> GraphState:
-        lot = self.agent.rechercher(etat["requete_courante"])
+    def rechercher(self, state: GraphState) -> GraphState:
+        lot = self.agent.rechercher(state["requete_courante"])
         logger.info(
-            "Recherche %d : %d résultats", etat["nombre_reformulations"] + 1, len(lot)
+            "Recherche %d : %d résultats", state["nombre_reformulations"] + 1, len(lot)
         )
-        precedents = etat["articles_recuperes"]
+        precedents = state["articles_recuperes"]
         uniques = supprimer_doublons([*precedents, *lot])
         return {
             "articles_recuperes": uniques,
             "nouveaux_articles": uniques[len(precedents) :],
         }
 
-    def filtrer(self, etat: GraphState) -> GraphState:
-        anciens = etat["articles_pertinents"]
+    def filtrer(self, state: GraphState) -> GraphState:
+        anciens = state["articles_pertinents"]
         nouveaux = evaluer_pertinence(
-            etat["sujet_initial"], etat["nouveaux_articles"], self.modele
+            state["sujet_initial"], state["nouveaux_articles"], self.modele
         )
         retenus = [*anciens, *(a for a in nouveaux if a.pertinent)]
         return {"articles_pertinents": retenus}
 
-    def reformuler(self, etat: GraphState) -> GraphState:
-        historique = etat["historique_requetes"]
-        requete = reformuler_requete(etat["sujet_initial"], historique, self.modele)
+    def reformuler(self, state: GraphState) -> GraphState:
+        """Une requête répétée compte comme un essai et laisse l'historique intact."""
+        essais = state["nombre_reformulations"] + 1
+        historique = state["historique_requetes"]
+        try:
+            requete = reformuler_requete(
+                state["sujet_initial"], historique, self.modele
+            )
+        except RequeteRepeteeError:
+            logger.warning("Reformulation abandonnée : requête déjà utilisée")
+            return {"nombre_reformulations": essais}
         return {
             "requete_courante": requete,
             "historique_requetes": [*historique, requete],
-            "nombre_reformulations": etat["nombre_reformulations"] + 1,
+            "nombre_reformulations": essais,
         }
 
-    def resumer(self, etat: GraphState) -> GraphState:
+    def resumer(self, state: GraphState) -> GraphState:
         resumes = []
-        for article in etat["articles_pertinents"]:
+        for article in state["articles_pertinents"]:
             texte = self.agent.texte(article)
             if texte:
                 resumes.append(
@@ -69,11 +80,11 @@ class Noeuds:
             message = f"Sources insuffisantes : {len(resumes)} sur {minimum} attendues."
         return {"resumes_generes": resumes, "message_insuffisance": message}
 
-    def rediger(self, etat: GraphState) -> GraphState:
+    def rediger(self, state: GraphState) -> GraphState:
         note = rediger_note(
-            etat["sujet_initial"],
-            etat["resumes_generes"],
+            state["sujet_initial"],
+            state["resumes_generes"],
             self.modele,
-            etat["message_insuffisance"],
+            state["message_insuffisance"],
         )
         return {"note_finale": note}

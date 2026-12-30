@@ -13,3 +13,10 @@ def apres_filtrage(
     ):
         return "reformuler"
     return "resumer"
+
+
+def apres_reformulation(etat: GraphState) -> Literal["rechercher", "resumer"]:
+    """Relance la recherche seulement si une nouvelle requête a été ajoutée."""
+    if len(etat["historique_requetes"]) == etat["nombre_reformulations"] + 1:
+        return "rechercher"
+    return "resumer"

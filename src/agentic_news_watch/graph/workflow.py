@@ -5,7 +5,7 @@ from langgraph.graph.state import CompiledStateGraph
 from agentic_news_watch.agents.news_agent import NewsAgent, creer_agent
 from agentic_news_watch.config import Settings
 from agentic_news_watch.graph.nodes import Noeuds
-from agentic_news_watch.graph.routing import apres_filtrage
+from agentic_news_watch.graph.routing import apres_filtrage, apres_reformulation
 from agentic_news_watch.models.graph_state import GraphState
 from agentic_news_watch.services.llm import creer_modele
 
@@ -15,10 +15,8 @@ def creer_graphe(
     modele: BaseChatModel | None = None,
     agent: NewsAgent | None = None,
 ) -> CompiledStateGraph[GraphState]:
-    """Compiler le workflow. En mode mock, fournir un modèle simulé."""
+    """Assemble et compile le workflow de veille."""
     if modele is None:
-        if settings.execution_mode == "mock":
-            raise ValueError("Le mode mock nécessite un modèle simulé.")
         modele = creer_modele(settings)
     noeuds = Noeuds(settings, agent or creer_agent(settings), modele)
     graphe = StateGraph(GraphState)
@@ -34,7 +32,9 @@ def creer_graphe(
         lambda etat: apres_filtrage(etat, settings),
         ["resumer", "reformuler"],
     )
-    graphe.add_edge("reformuler", "rechercher")
+    graphe.add_conditional_edges(
+        "reformuler", apres_reformulation, ["rechercher", "resumer"]
+    )
     graphe.add_edge("resumer", "rediger")
     graphe.add_edge("rediger", END)
     return graphe.compile()

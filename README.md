@@ -33,16 +33,17 @@ Pour lancer un seul fichier de tests sous Windows :
 ## Workflow LangGraph
 
 Depuis la racine, lancer `python -m pytest tests/test_workflow.py` dans
-l'environnement activé pour exécuter les scénarios hors ligne. Le mode mock
-utilise un modèle simulé fourni à `creer_graphe` et, par défaut, les fichiers
-JSON du scénario « IA générative en banque ».
+l'environnement activé pour exécuter les scénarios hors ligne. En mode mock,
+la recherche lit le fichier JSON de `data/mocks/search_results` dont le sujet
+correspond. Les tests fournissent un modèle simulé à `creer_graphe`. Sans lui,
+les textes sont générés par Gemini.
 
 En mode réel, configurer `EXECUTION_MODE=real`, `TAVILY_API_KEY`,
 `GOOGLE_API_KEY` et `LLM_MODEL_A` dans le fichier local `.env`.
-Pour les extraits de moins de 200 caractères, le lecteur HTTPS accepte les
-domaines explicitement autorisés par `ALLOWED_ARTICLE_DOMAINS=["example.com"]`.
-Par défaut, seuls les extraits sont utilisés. Les appels réels consomment
-les quotas des fournisseurs.
+Pour les extraits de moins de 200 caractères, l'article est lu en entier.
+`ALLOWED_ARTICLE_DOMAINS=["example.com"]` limite la lecture à certains domaines.
+Les appels réels consomment les quotas des fournisseurs, et
+`LLM_REQUESTS_PER_MINUTE` limite le rythme des appels à Gemini.
 
 ```python
 from agentic_news_watch.config import get_settings

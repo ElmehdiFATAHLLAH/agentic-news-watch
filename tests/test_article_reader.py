@@ -41,7 +41,6 @@ def test_rejette_une_limite_nulle() -> None:
         extraire_texte_article("<article>Bonjour</article>", max_caracteres=0)
 
 
-
 def test_lit_un_article_html() -> None:
     def repondre(request: httpx.Request) -> httpx.Response:
         assert request.url == httpx.URL("https://example.com/article")
