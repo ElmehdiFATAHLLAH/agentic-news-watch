@@ -1,0 +1,9 @@
+.env
+*.docx
+notes/
+presentation/
+mobile/
+tests/
+evaluations/
+data/evaluation/
+data/results/

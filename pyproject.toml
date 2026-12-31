@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "beautifulsoup4",
-    "fastapi",
+    "fastapi[standard]",
     "httpx",
     "langchain",
     "langchain-google-genai",
@@ -38,6 +38,9 @@ evaluation = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.fastapi]
+entrypoint = "agentic_news_watch.main:app"
 
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "function"
