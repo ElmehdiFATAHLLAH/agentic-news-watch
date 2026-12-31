@@ -12,6 +12,7 @@
 <p align="center">
   <a href="#application">Application</a> &nbsp;&nbsp;&nbsp;
   <a href="#fonctionnement">Fonctionnement</a> &nbsp;&nbsp;&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;&nbsp;&nbsp;
   <a href="#résultats-mesurés">Résultats</a> &nbsp;&nbsp;&nbsp;
   <a href="#installation">Installation</a> &nbsp;&nbsp;&nbsp;
   <a href="#api">API</a>
@@ -59,8 +60,29 @@ l'appareil et peut être partagée avec la liste de ses sources.
 4. **Rédaction.** Gemini rédige la note à partir des résumés. Il cite les sources par
    numéro et le code ajoute les adresses, ce qui empêche d'inventer un lien.
 
-Si les articles manquent, la note le signale. L'architecture complète est décrite dans
+Si les articles manquent, la note le signale.
+
+## Architecture
+
+L'application appelle l'API, qui lance le workflow en arrière-plan. L'agent est la seule
+partie qui accède à la recherche et aux sites web. Les choix techniques sont décrits dans
 [docs/architecture.md](docs/architecture.md).
+
+![L'application appelle l'API du serveur. Le workflow et l'agent utilisent Gemini, Tavily et les sites web. LangSmith reçoit les traces.](docs/images/architecture.webp)
+
+### Graphe LangGraph
+
+Une requête déjà utilisée ne relance pas la recherche : la note est rédigée avec les
+articles trouvés.
+
+![Rechercher, filtrer, résumer puis rédiger. Avec moins de trois articles, le graphe reformule la requête et recommence deux fois au maximum.](docs/images/langgraph.webp)
+
+### Déroulement d'une note
+
+L'application reçoit un numéro de suivi, puis demande l'avancement jusqu'à ce que la note
+soit prête.
+
+![Échanges entre l'application, l'API, le workflow, Gemini, Tavily et les sites pendant la rédaction d'une note](docs/images/sequence.webp)
 
 ## Résultats mesurés
 
