@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Veille",
+    "slug": "agentic-news-watch",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "veille",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "com.agenticnewswatch.veille"
+    },
+    "android": {
+      "package": "com.agenticnewswatch.veille",
+      "adaptiveIcon": {
+        "backgroundColor": "#2148C7",
+        "foregroundImage": "./assets/images/icon-android.png",
+        "monochromeImage": "./assets/images/icon-android.png"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/images/splash.png",
+          "imageWidth": 96,
+          "dark": {
+            "backgroundColor": "#101215",
+            "image": "./assets/images/splash.png"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
