@@ -3,6 +3,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from langchain.agents import create_agent
+from langchain.agents.middleware import wrap_model_call
 from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import BaseTool, tool
 from langgraph.errors import GraphRecursionError
@@ -11,6 +12,7 @@ from agentic_news_watch.config import Settings
 from agentic_news_watch.models.article import Article
 from agentic_news_watch.prompts.agent import PROMPT_AGENT
 from agentic_news_watch.services.deduplication import supprimer_doublons
+from agentic_news_watch.services.fallback import appeler
 from agentic_news_watch.services.llm import LLMError
 from agentic_news_watch.tools.article_reader import ArticleReadError
 from agentic_news_watch.tools.mock_search import MockSearchError
@@ -21,6 +23,11 @@ logger = logging.getLogger(__name__)
 
 MAX_LECTURES = 3
 MAX_ETAPES = 14
+
+
+@wrap_model_call
+def basculer_modele(request, handler):
+    return appeler(request.model, lambda m: handler(request.override(model=m)))
 
 
 @dataclass
@@ -43,7 +50,12 @@ class NewsAgent:
     def collecter(self, sujet: str, requete: str) -> Collecte:
         collecte = Collecte()
         outils = self._creer_outils(requete, collecte)
-        agent = create_agent(self.modele, outils, system_prompt=PROMPT_AGENT)
+        agent = create_agent(
+            self.modele,
+            outils,
+            system_prompt=PROMPT_AGENT,
+            middleware=[basculer_modele],
+        )
         demande = f"Sujet : {sujet}\nRequête courante : {requete}"
         try:
             agent.invoke(

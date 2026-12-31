@@ -11,6 +11,7 @@ from agentic_news_watch.api.dependencies import (
 )
 from agentic_news_watch.models.api import Avancement, DemandeVeille, ReponseVeille
 from agentic_news_watch.models.graph_state import create_initial_state
+from agentic_news_watch.services.fallback import avec_secours
 from agentic_news_watch.services.llm import LLMError
 from agentic_news_watch.services.report_writer import composer_reponse
 from agentic_news_watch.services.suivi import (
@@ -41,7 +42,7 @@ def creer_veille(
 ) -> ReponseVeille:
     """Génère une note de veille et répond quand elle est prête."""
     try:
-        with tracer(settings):
+        with tracer(settings), avec_secours(settings):
             etat = graphe.invoke(create_initial_state(demande.sujet))
     except (NewsSearchError, MockSearchError, LLMError) as erreur:
         logger.exception("Échec de la veille")
