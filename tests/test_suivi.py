@@ -4,6 +4,7 @@ from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
+from langchain_google_genai.chat_models import GoogleRateLimitError
 
 from agentic_news_watch.api.dependencies import obtenir_graphe, obtenir_suivi
 from agentic_news_watch.config import get_settings
@@ -122,6 +123,16 @@ def test_failure_hides_details(client: TestClient) -> None:
 
     assert corps["statut"] == "echec"
     assert "modèle" in corps["erreur"]
+    assert "secret" not in str(corps)
+
+
+def test_exhausted_quota_is_explained(client: TestClient) -> None:
+    preparer(lambda requete: ARTICLES, GoogleRateLimitError("429 secret"))
+
+    corps = attendre(client, lancer(client))
+
+    assert corps["statut"] == "echec"
+    assert "quota" in corps["erreur"]
     assert "secret" not in str(corps)
 
 
