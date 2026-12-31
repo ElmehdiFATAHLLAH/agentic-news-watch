@@ -152,6 +152,25 @@ docker run --rm -p 8000:8000 --env-file .env agentic-news-watch
 L'image contient les données mock. Les clés sont lues au démarrage et ne sont pas
 copiées dans l'image.
 
+## Déploiement sur FastAPI Cloud
+
+L'API est en ligne sur <https://agentic-news-watch.fastapicloud.dev/docs>. L'offre
+gratuite ne demande pas de carte bancaire. Le point d'entrée est défini dans
+`pyproject.toml` et [.fastapicloudignore](.fastapicloudignore) liste les fichiers à ne
+pas envoyer.
+
+```powershell
+.venv\Scripts\fastapi login
+.venv\Scripts\fastapi deploy
+```
+
+Ajouter ensuite `GOOGLE_API_KEY`, `TAVILY_API_KEY` et `API_ACCESS_KEY` comme secrets
+dans le tableau de bord, avec `EXECUTION_MODE=real` et les réglages de modèle de
+[render.yaml](render.yaml).
+
+L'hébergeur coupe les requêtes trop longues avec une erreur 524. Utiliser
+`POST /veilles` plutôt que `POST /veille`.
+
 ## Déploiement sur Render
 
 [render.yaml](render.yaml) décrit le service. Ouvrir
