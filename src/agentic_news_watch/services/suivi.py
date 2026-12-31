@@ -6,6 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from typing import Any
 
+from langchain_google_genai.chat_models import GoogleRateLimitError
+
 from agentic_news_watch.config import Settings
 from agentic_news_watch.models.api import Avancement, ReponseVeille
 from agentic_news_watch.models.graph_state import GraphState, create_initial_state
@@ -28,9 +30,19 @@ class TropDeVeillesError(RuntimeError):
 def message_erreur(erreur: Exception) -> str:
     if isinstance(erreur, (NewsSearchError, MockSearchError)):
         return "La recherche d'articles a échoué."
+    if _quota_atteint(erreur):
+        return "Le quota de Gemini est atteint. Réessayer plus tard."
     if isinstance(erreur, LLMError):
         return "Le modèle n'a pas pu produire la note."
     return "La note n'a pas pu être produite."
+
+
+def _quota_atteint(erreur: BaseException | None) -> bool:
+    while erreur is not None:
+        if isinstance(erreur, GoogleRateLimitError):
+            return True
+        erreur = erreur.__cause__
+    return False
 
 
 class SuiviVeilles:
