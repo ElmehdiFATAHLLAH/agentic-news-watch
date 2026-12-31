@@ -2,6 +2,7 @@ import logging
 from dataclasses import dataclass
 
 from langchain_core.language_models import BaseChatModel
+from langgraph.config import get_stream_writer
 
 from agentic_news_watch.agents.news_agent import NewsAgent
 from agentic_news_watch.config import Settings
@@ -25,6 +26,8 @@ class Noeuds:
     modele: BaseChatModel
 
     def rechercher(self, state: GraphState) -> GraphState:
+        annoncer = get_stream_writer()
+        annoncer({"etape": "recherche"})
         collecte = self.agent.collecter(
             state["sujet_initial"], state["requete_courante"]
         )
@@ -36,6 +39,7 @@ class Noeuds:
         )
         precedents = state["articles_recuperes"]
         uniques = supprimer_doublons([*precedents, *collecte.articles])
+        annoncer({"etape": "tri", "articles_trouves": len(uniques)})
         return {
             "articles_recuperes": uniques,
             "nouveaux_articles": uniques[len(precedents) :],
@@ -48,6 +52,7 @@ class Noeuds:
             state["sujet_initial"], state["nouveaux_articles"], self.modele
         )
         retenus = [*anciens, *(a for a in nouveaux if a.pertinent)]
+        get_stream_writer()({"articles_retenus": len(retenus)})
         return {"articles_pertinents": retenus}
 
     def reformuler(self, state: GraphState) -> GraphState:
@@ -68,6 +73,8 @@ class Noeuds:
         }
 
     def resumer(self, state: GraphState) -> GraphState:
+        annoncer = get_stream_writer()
+        annoncer({"etape": "resume"})
         resumes = []
         for article in state["articles_pertinents"]:
             lu = state["textes_complets"].get(article.url, "")
@@ -81,6 +88,7 @@ class Noeuds:
                         texte,
                     )
                 )
+                annoncer({"articles_resumes": [r.url for r in resumes]})
         minimum = self.settings.min_relevant_articles
         message = None
         if len(resumes) < minimum:
@@ -88,6 +96,7 @@ class Noeuds:
         return {"resumes_generes": resumes, "message_insuffisance": message}
 
     def rediger(self, state: GraphState) -> GraphState:
+        get_stream_writer()({"etape": "redaction"})
         note = rediger_note(
             state["sujet_initial"],
             state["resumes_generes"],
