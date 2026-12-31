@@ -160,4 +160,5 @@ coller les clés Gemini, Tavily et LangSmith, puis lancer le déploiement. Rende
 lui-même `API_ACCESS_KEY`, visible dans l'onglet Environment du service.
 
 L'offre gratuite met le service en veille après 15 minutes sans requête. Le premier
-appel suivant prend environ une minute.
+appel suivant prend environ une minute. Render peut demander une carte bancaire pour
+vérifier le compte, même avec l'offre gratuite.

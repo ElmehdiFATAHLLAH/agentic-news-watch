@@ -9,7 +9,7 @@ services:
       - key: EXECUTION_MODE
         value: real
       - key: LLM_MODEL_A
-        value: gemini-3.1-flash-lite
+        value: gemini-3.5-flash-lite
       - key: SUMMARY_PROMPT_VERSION
         value: v2
       - key: LLM_REQUESTS_PER_MINUTE
