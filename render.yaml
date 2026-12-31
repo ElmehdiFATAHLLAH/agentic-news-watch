@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: agentic-news-watch
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: EXECUTION_MODE
+        value: real
+      - key: LLM_MODEL_A
+        value: gemini-3.1-flash-lite
+      - key: SUMMARY_PROMPT_VERSION
+        value: v2
+      - key: LLM_REQUESTS_PER_MINUTE
+        value: "14"
+      - key: LANGSMITH_TRACING
+        value: "true"
+      - key: LANGSMITH_ENDPOINT
+        value: https://aws.api.smith.langchain.com
+      - key: API_ACCESS_KEY
+        generateValue: true
+      # Demandées par Render à la création, jamais écrites ici
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: LANGSMITH_API_KEY
+        sync: false

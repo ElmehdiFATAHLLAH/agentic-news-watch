@@ -151,3 +151,13 @@ docker run --rm -p 8000:8000 --env-file .env agentic-news-watch
 
 L'image contient les données mock. Les clés sont lues au démarrage et ne sont pas
 copiées dans l'image.
+
+## Déploiement sur Render
+
+[render.yaml](render.yaml) décrit le service. Ouvrir
+[la page de création](https://render.com/deploy?repo=https://github.com/ElmehdiFATAHLLAH/agentic-news-watch),
+coller les clés Gemini, Tavily et LangSmith, puis lancer le déploiement. Render crée
+lui-même `API_ACCESS_KEY`, visible dans l'onglet Environment du service.
+
+L'offre gratuite met le service en veille après 15 minutes sans requête. Le premier
+appel suivant prend environ une minute.
