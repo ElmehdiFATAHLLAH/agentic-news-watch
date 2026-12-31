@@ -9,6 +9,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import BaseModel
 
 from agentic_news_watch.config import Settings
+from agentic_news_watch.services.fallback import appeler
 
 Reponse = TypeVar("Reponse", bound=BaseModel)
 
@@ -56,7 +57,9 @@ def interroger(
     """Envoie un prompt et retourne une réponse conforme au schéma."""
     messages = prompt.format_messages(**variables)
     try:
-        reponse = modele.with_structured_output(schema).invoke(messages)
+        reponse = appeler(
+            modele, lambda m: m.with_structured_output(schema).invoke(messages)
+        )
     except Exception as erreur:
         raise LLMError("L'appel au modèle a échoué.") from erreur
 

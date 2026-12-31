@@ -11,6 +11,7 @@ from langchain_google_genai.chat_models import GoogleRateLimitError
 from agentic_news_watch.config import Settings
 from agentic_news_watch.models.api import Avancement, ReponseVeille
 from agentic_news_watch.models.graph_state import GraphState, create_initial_state
+from agentic_news_watch.services.fallback import EchecDeuxModeles, avec_secours
 from agentic_news_watch.services.llm import LLMError
 from agentic_news_watch.services.report_writer import composer_reponse
 from agentic_news_watch.services.tracing import tracer
@@ -30,6 +31,14 @@ class TropDeVeillesError(RuntimeError):
 def message_erreur(erreur: Exception) -> str:
     if isinstance(erreur, (NewsSearchError, MockSearchError)):
         return "La recherche d'articles a échoué."
+    cause: BaseException | None = erreur
+    while cause is not None:
+        if isinstance(cause, EchecDeuxModeles):
+            return (
+                "Le modèle Gemini principal est indisponible et le modèle de secours "
+                "a aussi échoué. Relance la rédaction dans quelques minutes."
+            )
+        cause = cause.__cause__
     if _quota_atteint(erreur):
         return "Le quota de Gemini est atteint. Réessayer plus tard."
     if isinstance(erreur, LLMError):
@@ -105,7 +114,11 @@ class SuiviVeilles:
         if avancement is None or avancement.statut != "en_cours":
             return None
         etat: GraphState = create_initial_state(avancement.sujet)
-        with tracer(settings), closing(_derouler(graphe, etat)) as evenements:
+        with (
+            tracer(settings),
+            avec_secours(settings),
+            closing(_derouler(graphe, etat)) as evenements,
+        ):
             for mode, contenu in evenements:
                 if mode == "values":
                     etat = contenu

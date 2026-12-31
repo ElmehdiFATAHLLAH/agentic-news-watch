@@ -140,6 +140,21 @@ dossier pour tout recalculer.
 `python -m evaluations.prepare_data recherches cnn` remplace les données
 sauvegardées par de nouvelles recherches.
 
+## Modèle de secours
+
+En mode réel, les routes de veille utilisent `LLM_MODEL_A` en premier. Pour
+activer le secours, définir `LLM_MODEL_B` avec un autre modèle Gemini accessible
+avec la même clé. Après les tentatives du client Gemini, une indisponibilité
+du serveur, un quota atteint ou une erreur réseau déclenche la reprise de
+l'appel avec B. La veille continue alors avec B. La veille suivante repart de A.
+Les deux modèles peuvent partager un quota.
+
+Si les deux modèles échouent, l'application affiche un message de reprise.
+Une recherche sans article pertinent ne déclenche aucun changement de modèle.
+Avec `LANGSMITH_TRACING=true` et une clé LangSmith valide, les traces
+« Tentative Gemini » indiquent le modèle et son rôle A ou B.
+Les évaluations comparatives conservent leur modèle imposé.
+
 ## Docker
 
 Copier `.env.example` vers `.env`, remplir les clés, puis :

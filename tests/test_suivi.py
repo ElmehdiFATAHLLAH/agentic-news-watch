@@ -68,6 +68,22 @@ def attendre(client: TestClient, identifiant: str) -> dict:
     raise AssertionError("La veille ne se termine pas")
 
 
+def test_double_panne_visible_dans_le_suivi(client, monkeypatch):
+    from tests.fake_llm import FakeModele
+
+    settings = config(execution_mode="real", llm_model_a="a", llm_model_b="b")
+    app.dependency_overrides[get_settings] = lambda: settings
+    monkeypatch.setattr(
+        "agentic_news_watch.services.llm.creer_modele",
+        lambda *args: FakeModele(TimeoutError("interne")),
+    )
+    preparer(lambda q: ARTICLES, TimeoutError())
+    corps = attendre(client, lancer(client))
+    assert corps["statut"] == "echec"
+    assert "modèle de secours" in corps["erreur"]
+    assert "interne" not in corps["erreur"]
+
+
 def test_background_watch_returns_points_and_extracts(client: TestClient) -> None:
     preparer(
         lambda requete: ARTICLES,
