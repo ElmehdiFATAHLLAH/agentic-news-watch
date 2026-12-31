@@ -88,10 +88,25 @@ La réponse contient la note en Markdown, les sources citées, le nombre de
 reformulations et un message si les sources sont insuffisantes. La documentation
 interactive est disponible sur `http://localhost:8000/docs`.
 
+`POST /veille` répond quand la note est prête. Pour suivre les étapes, lancer la
+veille en arrière-plan :
+
+| Requête | Effet |
+|---|---|
+| `POST /veilles` | Lance une veille et retourne son `id` |
+| `GET /veilles/{id}` | Donne l'étape en cours, puis la note dans `resultat` |
+| `DELETE /veilles/{id}` | Arrête la veille |
+| `GET /acces` | Vérifie la clé d'accès, répond 204 |
+
+Deux veilles s'exécutent en même temps, les suivantes attendent. L'avancement est
+gardé en mémoire et disparaît si le serveur redémarre.
+
 | Code | Signification |
 |---|---|
 | 401 | Clé d'accès absente ou incorrecte |
+| 404 | Veille inconnue ou effacée |
 | 422 | Sujet vide ou trop long |
+| 429 | Trop de veilles en cours |
 | 502 | Échec de la recherche ou du modèle |
 | 503 | Configuration du serveur incomplète |
 

@@ -1,5 +1,6 @@
 import logging
 import secrets
+from functools import lru_cache
 from typing import Annotated, Any
 
 from fastapi import Depends, HTTPException, Security, status
@@ -7,6 +8,7 @@ from fastapi.security import APIKeyHeader
 
 from agentic_news_watch.config import Settings, get_settings
 from agentic_news_watch.graph.workflow import creer_graphe
+from agentic_news_watch.services.suivi import SuiviVeilles
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +34,12 @@ def verifier_cle_api(
         raise HTTPException(
             status.HTTP_401_UNAUTHORIZED, "Clé API absente ou incorrecte."
         )
+
+
+@lru_cache
+def obtenir_suivi() -> SuiviVeilles:
+    """Partage le même suivi entre les requêtes."""
+    return SuiviVeilles()
 
 
 def obtenir_graphe(settings: Configuration) -> Any:

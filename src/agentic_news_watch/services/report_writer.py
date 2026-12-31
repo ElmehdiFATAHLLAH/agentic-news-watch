@@ -3,10 +3,13 @@ import re
 from langchain_core.language_models import BaseChatModel
 from pydantic import BaseModel, Field
 
+from agentic_news_watch.models.api import Point, ReponseVeille, Source
+from agentic_news_watch.models.graph_state import GraphState
 from agentic_news_watch.models.resume import ResumeArticle
 from agentic_news_watch.prompts.report import PROMPT_NOTE
 from agentic_news_watch.services.llm import LLMError, interroger, verifier_texte
 
+MOTIF_POINT = re.compile(r"^- (.+?)((?: \[\d+\])+)$", re.MULTILINE | re.DOTALL)
 MOTIF_SOURCE = re.compile(r"^\d+\. .* : <([^<>\s]+)>$", re.MULTILINE)
 
 
@@ -65,6 +68,36 @@ def rediger_note(
 def extraire_urls(note: str) -> list[str]:
     """Retourne les URL de la liste des sources de la note."""
     return MOTIF_SOURCE.findall(note.partition("\n## Sources\n")[2])
+
+
+def extraire_points(note: str) -> list[Point]:
+    """Retourne les informations de la note avec les URL de leurs sources."""
+    urls = extraire_urls(note)
+    corps = note.partition("\n## Sources\n")[0]
+    return [
+        Point(
+            texte=texte,
+            sources=[urls[int(n) - 1] for n in re.findall(r"\d+", citations)],
+        )
+        for texte, citations in MOTIF_POINT.findall(corps)
+    ]
+
+
+def composer_reponse(etat: GraphState) -> ReponseVeille:
+    """Prépare la réponse de l'API à partir de l'état final du workflow."""
+    note = etat["note_finale"]
+    articles = {article.url: article for article in etat["articles_pertinents"]}
+    return ReponseVeille(
+        sujet=etat["sujet_initial"],
+        note=note,
+        points=extraire_points(note),
+        sources=[
+            Source(titre=articles[url].titre, url=url, extrait=articles[url].resume)
+            for url in extraire_urls(note)
+        ],
+        nombre_reformulations=etat["nombre_reformulations"],
+        message_insuffisance=etat["message_insuffisance"],
+    )
 
 
 def _numeroter(resumes: list[ResumeArticle]) -> str:
